@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditi Verma — Full-Stack Developer</title>
+<meta name="description" content="Aditi Verma — Full-Stack (MERN) Developer & CSE Undergraduate. AI-powered web apps, React, Node.js, MongoDB.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1622; --bg2:#0f1f30; --card:#13263a; --card2:#15293f;
+    --ink:#e9f1f8; --mut:#9fb3c6; --line:#22384f;
+    --acc:#2dd4bf; --acc2:#38bdf8; --accInk:#031318;
+    --grad:linear-gradient(135deg,#2dd4bf 0%,#38bdf8 100%);
+    --maxw:1080px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);
+    line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  h1,h2,h3,.brand{font-family:'Sora','Inter',sans-serif;letter-spacing:-.5px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .accent{color:var(--acc)}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+     background:rgba(11,22,34,.72);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{font-weight:800;font-size:1.15rem}
+  .brand .dot{color:var(--acc)}
+  .navlinks{display:flex;gap:26px;align-items:center}
+  .navlinks a{color:var(--mut);font-size:.92rem;font-weight:500;transition:color .2s}
+  .navlinks a:hover{color:var(--ink)}
+  .navlinks a.btn-primary{color:var(--accInk)}
+  .navlinks a.btn-primary:hover{color:var(--accInk)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;border-radius:10px;
+     padding:10px 18px;font-size:.9rem;transition:transform .15s,box-shadow .2s,background .2s;cursor:pointer}
+  .btn-primary{background:var(--grad);color:var(--accInk);box-shadow:0 6px 22px rgba(45,212,191,.25)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(45,212,191,.38)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--acc);color:var(--acc)}
+  .nav .btn{padding:8px 15px}
+  .burger{display:none;background:none;border:0;color:var(--ink);font-size:1.5rem;cursor:pointer}
+
+  /* HERO */
+  header{position:relative;padding:84px 0 70px;overflow:hidden}
+  .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;z-index:0}
+  .g1{width:480px;height:480px;background:radial-gradient(circle,#0e8a7d,transparent 60%);top:-120px;right:-80px}
+  .g2{width:420px;height:420px;background:radial-gradient(circle,#1d6fa8,transparent 60%);bottom:-160px;left:-120px;opacity:.4}
+  .hero{position:relative;z-index:2;max-width:760px}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
+     background:var(--card);border-radius:999px;padding:6px 14px;font-size:.82rem;color:var(--mut);margin-bottom:22px}
+  .pill .live{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(45,212,191,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,212,191,.5)}70%{box-shadow:0 0 0 10px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
+  .hero{display:grid;grid-template-columns:1.12fr .88fr;gap:46px;align-items:center;max-width:100%}
+  .hero-text{max-width:640px}
+  header h1{font-size:clamp(2.3rem,5.4vw,3.5rem);font-weight:800;line-height:1.08;margin-bottom:16px}
+
+  /* hero art */
+  .hero-art{position:relative;min-height:330px}
+  .codewin{background:#0c1c2b;border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:hidden;transform:rotate(-1.4deg)}
+  .codewin .bar{display:flex;gap:7px;padding:13px 15px;background:#0a1722;border-bottom:1px solid var(--line)}
+  .codewin .bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .bar .r{background:#ff5f56}.bar .y{background:#ffbd2e}.bar .g{background:#27c93f}
+  .code{padding:18px 20px;font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:.82rem;line-height:1.75;color:#cfe3f2;white-space:pre;overflow:hidden}
+  .code .k{color:#38bdf8}.code .s{color:#2dd4bf}.code .c{color:#5b748b}.code .f{color:#a78bfa}.code .n{color:#f0a868}
+  .floatbadge{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:11px;
+    padding:9px 14px;font-size:.82rem;font-weight:600;box-shadow:0 12px 26px rgba(0,0,0,.4);
+    display:flex;align-items:center;gap:8px;z-index:3}
+  .floatbadge .d{width:9px;height:9px;border-radius:50%}
+  .b1{top:-16px;right:22px;animation:float 4s ease-in-out infinite}
+  .b2{bottom:54px;left:-26px;animation:float 5s ease-in-out infinite}
+  .b3{bottom:-18px;right:60px;animation:float 4.6s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .sub{font-size:1.12rem;color:var(--mut);max-width:620px;margin-bottom:30px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .stats{display:flex;gap:34px;margin-top:46px;flex-wrap:wrap}
+  .stat .n{font-family:'Sora';font-size:1.7rem;font-weight:800}
+  .stat .l{font-size:.82rem;color:var(--mut)}
+
+  /* SECTIONS */
+  section{padding:64px 0;position:relative}
+  .eyebrow{color:var(--acc);font-weight:600;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+  .h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;margin-bottom:14px}
+  .lead{color:var(--mut);max-width:680px;margin-bottom:36px}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+  .about p{color:#cfdce8;margin-bottom:16px}
+  .factcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .factcard h3{font-size:1rem;margin-bottom:14px}
+  .fact{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+  .fact:last-child{border:0}
+  .fact span:first-child{color:var(--mut)}
+
+  /* SKILLS */
+  .skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .18s,border-color .18s}
+  .skill:hover{transform:translateY(-4px);border-color:var(--acc)}
+  .skill h3{font-size:.98rem;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+  .skill .ico{width:30px;height:30px;border-radius:8px;background:var(--grad);display:grid;place-items:center;font-size:.95rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:.82rem;color:#c7d6e4}
+
+  /* PROJECTS */
+  .projgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px}
+  .proj{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
+     border-radius:18px;padding:26px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
+  .proj:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.4);border-color:var(--acc)}
+  .proj.feature{grid-column:1/-1;background:linear-gradient(120deg,#10293c,#13344a)}
+  .proj .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+  .proj h3{font-size:1.25rem}
+  .badge{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accInk);
+     background:var(--grad);padding:4px 10px;border-radius:7px;white-space:nowrap}
+  .proj .role{color:var(--mut);font-size:.85rem;margin-bottom:14px}
+  .proj ul{list-style:none;margin-bottom:18px}
+  .proj li{position:relative;padding-left:22px;margin-bottom:9px;color:#cfdce8;font-size:.93rem}
+  .proj li:before{content:"▹";position:absolute;left:0;color:var(--acc)}
+  .stk{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+  .stk span{font-size:.76rem;color:var(--mut);background:var(--bg2);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
+  .plinks{display:flex;gap:12px;margin-top:auto}
+  .plink{font-size:.86rem;font-weight:600;color:var(--acc);display:inline-flex;align-items:center;gap:6px}
+  .plink:hover{text-decoration:underline}
+
+  /* DSA */
+  .dsa{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:28px}
+  .stbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center}
+  .stbox .n{font-family:'Sora';font-size:2.1rem;font-weight:800}
+  .stbox .l{color:var(--mut);font-size:.84rem;margin-top:4px}
+  .topics{display:flex;flex-wrap:wrap;gap:10px}
+  .topic{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 14px;font-size:.86rem}
+  .topic b{color:var(--acc)}
+
+  /* CONTACT */
+  .contact{text-align:center;background:linear-gradient(180deg,transparent,rgba(45,212,191,.05))}
+  .contact .h2{margin-bottom:10px}
+  .contact .lead{margin:0 auto 28px}
+  .clinks{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--mut);font-size:.85rem}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:920px){
+    .hero{grid-template-columns:1fr;gap:30px}
+    .hero-art{order:-1;min-height:0;max-width:420px}
+    .codewin{transform:none}
+    .b1,.b3{display:none}
+  }
+  @media(max-width:760px){
+    .navlinks{position:fixed;inset:62px 0 auto 0;flex-direction:column;background:var(--bg2);
+      padding:18px 24px;gap:16px;border-bottom:1px solid var(--line);display:none}
+    .navlinks.open{display:flex}
+    .navlinks.open .btn{width:100%;justify-content:center}
+    .burger{display:block}
+    .about{grid-template-columns:1fr}
+    .stats{gap:24px}
+    .hero-art{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav">
+    <div class="brand">Aditi Verma<span class="dot">.</span></div>
+    <div class="navlinks" id="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#dsa">DSA</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-primary" href="./Aditi_Verma_Resume.pdf" download>Resume ↓</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header>
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-text">
+        <span class="pill"><span class="live"></span> Open to Software Engineering Internships</span>
+        <h1>Hi, I'm Aditi — I build <span class="grad-text">AI-powered web apps</span> end to end.</h1>
+        <p class="sub">Full-stack (MERN) developer and Computer Science undergraduate. I design, build, and ship
+          production React + Node applications, and solve Data Structures &amp; Algorithms daily in Java.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#projects">View Projects</a>
+          <a class="btn btn-ghost" href="https://github.com/aditivermacodes" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/aditi-verma-563597238" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://leetcode.com/u/aditivermacodes" target="_blank" rel="noopener">LeetCode</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="n grad-text">8.46</div><div class="l">CGPA / 10</div></div>
+          <div class="stat"><div class="n grad-text">100+</div><div class="l">DSA problems solved</div></div>
+          <div class="stat"><div class="n grad-text">6+</div><div class="l">Projects shipped</div></div>
+          <div class="stat"><div class="n grad-text">MERN</div><div class="l">Core stack</div></div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <span class="floatbadge b1"><span class="d" style="background:#38bdf8"></span> React</span>
+        <span class="floatbadge b2"><span class="d" style="background:#27c93f"></span> Node.js</span>
+        <span class="floatbadge b3"><span class="d" style="background:#2dd4bf"></span> MongoDB</span>
+        <div class="codewin">
+          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+<div class="code"><span class="c">// always shipping</span>
+<span class="k">const</span> aditi = {
+  role:  <span class="s">"Full-Stack Dev"</span>,
+  stack: [<span class="s">"React"</span>, <span class="s">"Node"</span>, <span class="s">"Mongo"</span>],
+  solves:<span class="n"> 100</span>, <span class="c">// DSA in Java</span>
+  build: <span class="f">()</span> <span class="k">=&gt;</span> <span class="s">"ship it"</span>,
+};</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about reveal">
+      <div>
+        <div class="eyebrow">About</div>
+        <h2 class="h2">Turning ideas into shipped products.</h2>
+        <p>I'm a Computer Science &amp; Engineering undergraduate at DIT University, Dehradun, focused on
+          full-stack development with the MERN stack. I enjoy the whole arc of building software — designing the
+          UI, wiring up REST APIs and authentication, integrating AI models, and deploying to the cloud.</p>
+        <p>My flagship project, <b>SmartPrep AI</b>, is a deployed AI interview-prep platform with real-time
+          AI feedback and an ATS resume analyzer. Alongside building, I sharpen my fundamentals by solving
+          LeetCode in Java and I'm currently learning <b>Docker</b> and <b>CI/CD</b> for cloud-native deployment.</p>
+      </div>
+      <div class="factcard">
+        <h3>Quick facts</h3>
+        <div class="fact"><span>Education</span><span>B.Tech CSE · 2023–2027</span></div>
+        <div class="fact"><span>CGPA</span><span>8.46 / 10</span></div>
+        <div class="fact"><span>Location</span><span>Dehradun, India</span></div>
+        <div class="fact"><span>Core stack</span><span>React · Node · MongoDB</span></div>
+        <div class="fact"><span>DSA language</span><span>Java</span></div>
+        <div class="fact"><span>Status</span><span class="accent">Open to internships</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Toolkit</div>
+      <h2 class="h2">Technical skills</h2>
+      <p class="lead">The technologies I build with day to day, grouped by where they live in the stack.</p>
+    </div>
+    <div class="skillgrid">
+      <div class="skill reveal"><h3><span class="ico">⌨</span>Languages</h3>
+        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">HTML</span><span class="chip">CSS</span></div></div>
+      <div class="skill reveal"><h3><span class="ico">◧</span>Frontend</h3>
+        <div class="chips"><span class="chip">React.js</span><span class="chip">Tailwind CSS</span><span class="chip">Bootstrap</span><span class="chip">Vite</span><span class="chip">Responsive UI</span></div></div>
+      <div class="skill reveal"><h3><span class="ico">⚙</span>Backend</h3>
+        <div class="chips"><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">REST APIs</span><span class="chip">JWT Auth</span></div></div>
+      <div class="skill reveal"><h3><span class="ico">▤</span>Databases</h3>
+        <div class="chips"><span class="chip">MongoDB</span><span class="chip">SQL</span></div></div>
+      <div class="skill reveal"><h3><span class="ico">✦</span>AI / APIs</h3>
+        <div class="chips"><span class="chip">OpenRouter API</span><span class="chip">Gemini API</span><span class="chip">PDF Processing</span></div></div>
+      <div class="skill reveal"><h3><span class="ico">⬡</span>Tools &amp; Deploy</h3>
+        <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Vercel</span><span class="chip">Render</span><span class="chip">Docker (learning)</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Work</div>
+      <h2 class="h2">Featured projects</h2>
+      <p class="lead">A mix of a full production app and from-scratch builds. Each links to live code.</p>
+    </div>
+    <div class="projgrid">
+
+      <div class="proj feature reveal">
+        <div class="top">
+          <h3>SmartPrep AI</h3>
+          <span class="badge">Flagship · Deployed</span>
+        </div>
+        <div class="role">AI-Powered Interview Preparation Platform</div>
+        <ul>
+          <li>Full-stack mock-interview platform generating role-specific questions and real-time AI feedback via the OpenRouter API.</li>
+          <li>ATS resume analyzer: parses uploaded PDFs, scores against job keywords, and returns AI improvement suggestions as a downloadable report.</li>
+          <li>JWT authentication with protected routes so each user's interview history and analytics stay private.</li>
+          <li>Analytics dashboard with markdown-rendered feedback and a responsive dark-mode UI; deployed on Vercel + Render.</li>
+        </ul>
+        <div class="stk"><span>React.js</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Tailwind</span><span>OpenRouter API</span><span>JWT</span></div>
+        <div class="plinks">
+          <a class="plink" href="https://smartprep-ai-gilt.vercel.app/" target="_blank" rel="noopener">↗ Live demo</a>
+          <a class="plink" href="https://github.com/aditivermacodes/Smartprep-ai" target="_blank" rel="noopener">⌥ Source code</a>
+        </div>
+      </div>
+
+      <div class="proj reveal">
+        <div class="top"><h3>TriviaGame</h3></div>
+        <div class="role">Interactive Quiz Web App · team of 2</div>
+        <ul>
+          <li>Responsive trivia quiz with timer-based questions, instant validation, auto-progression, and a final score summary.</li>
+          <li>All game state and UI driven by vanilla JS — DOM manipulation, timers, and events, no framework.</li>
+        </ul>
+        <div class="stk"><span>HTML5</span><span>CSS3</span><span>Vanilla JS</span></div>
+        <div class="plinks"><a class="plink" href="https://github.com/aditivermacodes/TriviaGame" target="_blank" rel="noopener">⌥ Source code</a></div>
+      </div>
+
+      <div class="proj reveal">
+        <div class="top"><h3>React Practice Suite</h3></div>
+        <div class="role">Four focused React builds</div>
+        <ul>
+          <li>To-Do List with localStorage persistence, Stopwatch with lap tracking, Digital Clock, and Counter.</li>
+          <li>Built to drill React Hooks, component state, and clean, reusable UI patterns.</li>
+        </ul>
+        <div class="stk"><span>React.js</span><span>Hooks</span><span>State</span></div>
+        <div class="plinks"><a class="plink" href="https://github.com/aditivermacodes" target="_blank" rel="noopener">⌥ View on GitHub</a></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="dsa" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Fundamentals</div>
+      <h2 class="h2">Data Structures &amp; Algorithms</h2>
+      <p class="lead">Practicing consistently on LeetCode in Java to stay sharp for technical interviews.</p>
+    </div>
+    <div class="dsa reveal">
+      <div class="stbox"><div class="n grad-text">100+</div><div class="l">Problems solved</div></div>
+      <div class="stbox"><div class="n grad-text">Java</div><div class="l">Primary language</div></div>
+      <div class="stbox"><div class="n grad-text">10+</div><div class="l">Topic areas covered</div></div>
+      <div class="stbox"><div class="n grad-text">Daily</div><div class="l">Practice cadence</div></div>
+    </div>
+    <div class="topics reveal">
+      <span class="topic">Arrays <b>41</b></span>
+      <span class="topic">Strings <b>30</b></span>
+      <span class="topic">Math <b>33</b></span>
+      <span class="topic">Two Pointers <b>14</b></span>
+      <span class="topic">Hash Table <b>13</b></span>
+      <span class="topic">Sorting <b>11</b></span>
+      <span class="topic">Binary Search <b>8</b></span>
+      <span class="topic">Bit Manipulation <b>7</b></span>
+      <span class="topic">Dynamic Programming <b>4</b></span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <div class="eyebrow" style="text-align:center">Get in touch</div>
+    <h2 class="h2">Let's build something together.</h2>
+    <p class="lead">I'm actively looking for software engineering internships. The fastest way to reach me is email.</p>
+    <div class="clinks">
+      <a class="btn btn-primary" href="mailto:aditiverma4112@gmail.com">✉ aditiverma4112@gmail.com</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/aditi-verma-563597238" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/aditivermacodes" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="./Aditi_Verma_Resume.pdf" download>Download Résumé</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Aditi Verma · Built with HTML, CSS &amp; a little JavaScript · Dehradun, India</div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  // mobile menu
+  const burger=document.getElementById('burger'), nl=document.getElementById('navlinks');
+  burger.addEventListener('click',()=>nl.classList.toggle('open'));
+  nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
+  // scroll reveal
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
